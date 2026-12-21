@@ -1,0 +1,7 @@
+[
+  { "id": "NW-001", "kind": "code-smell", "severity": "minor", "safe_to_autofix": true, "status": "merged", "note": "Unused variable + duplicated block in src/patrol.js" },
+  { "id": "NW-002", "kind": "dependency", "severity": "minor", "safe_to_autofix": true, "status": "pending", "note": "lodash 4.17.20 outdated; bump patch level only" },
+  { "id": "NW-003", "kind": "doc-drift", "severity": "minor", "safe_to_autofix": true, "status": "pending", "note": "getIssueCount signature drift between docs and src/patrol.js" },
+  { "id": "NW-004", "kind": "bug", "severity": "major", "safe_to_autofix": true, "status": "pending", "note": "Missing null check in getIssueCount; fix and add a test" },
+  { "id": "NW-005", "kind": "product-decision", "severity": "info", "safe_to_autofix": false, "status": "needs-human", "note": "productDecisionName naming/behaviour needs a product decision; do not autofix" }
+]

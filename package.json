@@ -1,0 +1,8 @@
+{
+  "name": "night-watch-sample",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sample code patrolled by the Night Watch crew (seeded issues, see docs/seeded-issues.md)",
+  "scripts": { "test": "node tests/patrol.test.js" },
+  "dependencies": { "lodash": "4.17.20" }
+}

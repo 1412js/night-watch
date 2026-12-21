@@ -1,0 +1,1 @@
+{ "run_id": "smoke-2026-12-19", "cycle": 1, "last_step": "NW-001 fixed and test passed", "todo_cursor": "NW-001", "merged": ["NW-001"], "needs_human": ["NW-005"], "spent_usd": 0, "updated_at": "2026-12-19T10:10:14Z" }
