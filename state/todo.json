@@ -12,7 +12,7 @@
     "kind": "dependency",
     "severity": "minor",
     "safe_to_autofix": true,
-    "status": "merged",
+    "status": "pending",
     "note": "lodash 4.17.20 outdated; bump patch level only"
   },
   {
@@ -20,7 +20,7 @@
     "kind": "doc-drift",
     "severity": "minor",
     "safe_to_autofix": true,
-    "status": "needs-human",
+    "status": "pending",
     "note": "getIssueCount signature drift between docs and src/patrol.js"
   },
   {

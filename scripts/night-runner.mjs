@@ -94,7 +94,7 @@ function watcherChecks() {
     try { return fs.readFileSync(path.join(REPO, f), "utf8"); } catch { return ""; }
   }).join("\n");
   return {
-    "NW-002": (pkg.dependencies && pkg.dependencies.lodash) !== "4.17.20", // true = still an issue
+    "NW-002": (pkg.dependencies && pkg.dependencies.lodash) === "4.17.20", // true = still an issue (4.17.20 is the outdated one)
     "NW-003": /getIssueCount\(issues\)(?![\w,])/.test(docs),
     "NW-004": !/if\s*\(\s*!issues\s*\)|issues\s*\?\?|Array\.isArray\(issues\)/.test(src),
   };
@@ -132,7 +132,9 @@ function fixer(cycle) {
   cp.model_calls += 1; saveCp(`cycle ${cycle} fixer calling tirion for ${item.id}`);
   const args = ["subagent", "run", "--command", "tirion"];
   for (const v of PASS_ENV) args.push("--pass-env", v);
-  args.push("--arg", "--prompt", "--arg", prompt, "--cwd", REPO);
+  // omega 1.5.0 requires --task; the task also lands on tirion's stdin (ignored),
+  // while --arg --prompt carries the actual prompt. Verified live 2026-12-21.
+  args.push("--arg", "--prompt", "--arg", prompt, "--task", prompt, "--cwd", REPO);
   const res = spawnSync("omega", args, { cwd: REPO, encoding: "utf8", timeout: 900_000, env: process.env });
   const tail = ((res.stdout || "") + (res.stderr || "")).trim().split("\n").slice(-3).join(" | ").slice(0, 400);
   log(`cycle ${cycle} fixer: omega/tirion exit=${res.status} tail: ${tail}`);
