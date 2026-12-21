@@ -1,0 +1,7 @@
+[2026-12-21T05:14:42.471Z] runner started run_id=trial-2026-12-21 cycles=3 cycle_seconds=90 model_call_cap=6 pre-merged=[NW-001] needs_human=[NW-005]
+[2026-12-21T05:14:42.475Z] cycle 1/3 started
+[2026-12-21T05:14:42.479Z] cycle 1 watcher: NW-002 postcondition already clean -> marked merged without redo
+[2026-12-21T05:14:42.481Z] cycle 1 watcher: open=[NW-003,NW-004] merged=[NW-001,NW-002] needs_human=[NW-005] sonarqube_gate=pending-import (human step; local gate = tests)
+[2026-12-21T05:14:42.482Z] cycle 1 fixer: handing NW-003 to Tirion via omega subagent run (model call #1)
+[2026-12-21T05:14:49.877Z] cycle 1 fixer: omega/tirion exit=1 tail: Usage: omega subagent run --command <cli> (--task "..."|--task-file <path|->) [--arg exec] [--cwd .] [--stdin "..."] | The task is written to the command's standard input unless --stdin is given; --task-file - reads it from Omega's own standard input.
+[2026-12-21T05:14:51.047Z] cycle 1 fixer: NW-003 FAILED local gate (tests exit=0, stillIssue=true) -> rolled back, marked needs-human
