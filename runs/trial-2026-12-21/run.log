@@ -12,3 +12,9 @@
 [2026-12-21T05:20:59.444Z] cycle 2 fixer: NW-003 verified (tests pass, postcondition clean) -> merged
 [2026-12-21T05:21:04.564Z] git: committed+pushed "night-watch: fix NW-003 (cycle 2, run trial-2026-12-21)"
 [2026-12-21T05:21:04.564Z] cycle 2/3 complete
+[2026-12-21T05:21:10.771Z] git: committed+pushed "night-watch: cycle 2 checkpoint (run trial-2026-12-21)"
+[2026-12-21T05:23:10.841Z] cycle 3/3 started
+[2026-12-21T05:23:10.842Z] cycle 3 watcher: open=[NW-004] merged=[NW-001,NW-002,NW-003] needs_human=[NW-005] sonarqube_gate=pending-import (human step; local gate = tests)
+[2026-12-21T05:23:10.842Z] cycle 3 fixer: handing NW-004 to Tirion via omega subagent run (model call #3)
+[2026-12-21T05:23:53.873Z] cycle 3 fixer: omega/tirion exit=0 tail:  | Subagent session: subagent_session_235d13f3-558d-4b1e-876d-5a66b18f2bd3 (omega subagent replay subagent_session_235d13f3-558d-4b1e-876d-5a66b18f2bd3) | Session store: .omega/subagent-sessions.json
+[2026-12-21T05:23:54.888Z] cycle 3 fixer: NW-004 FAILED local gate (tests exit=0, stillIssue=true) -> rolled back, marked needs-human

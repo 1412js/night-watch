@@ -1,7 +1,7 @@
 {
   "run_id": "trial-2026-12-21",
-  "cycle": 2,
-  "last_step": "cycle 2 complete",
+  "cycle": 3,
+  "last_step": "cycle 3 NW-004 gate red, rolled back",
   "todo_cursor": "NW-003",
   "merged": [
     "NW-001",
@@ -9,9 +9,10 @@
     "NW-003"
   ],
   "needs_human": [
-    "NW-005"
+    "NW-005",
+    "NW-004"
   ],
-  "model_calls": 2,
+  "model_calls": 3,
   "spent_usd": 0,
   "interruptions": [
     {
@@ -19,5 +20,5 @@
       "note": "runner restarted at cycle 1; resuming from checkpoint, merged items will be skipped"
     }
   ],
-  "updated_at": "2026-12-21T05:21:04.564Z"
+  "updated_at": "2026-12-21T05:23:54.888Z"
 }
