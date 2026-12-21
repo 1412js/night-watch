@@ -1,0 +1,5 @@
+[2026-12-21T15:00:00.815Z] runner started run_id=2026-12-21-night cycles=12 cycle_seconds=1800 model_call_cap=10 pre-merged=[NW-001,NW-002,NW-003,NW-004] needs_human=[NW-005]
+[2026-12-21T15:00:00.816Z] cycle 1/12 started
+[2026-12-21T15:00:01.005Z] cycle 1 watcher: open=[] merged=[NW-001,NW-002,NW-003,NW-004] needs_human=[NW-005] sonarqube_gate=pending-import (human step; local gate = tests)
+[2026-12-21T15:00:01.006Z] cycle 1 fixer: nothing to fix this cycle
+[2026-12-21T15:00:01.006Z] cycle 1/12 complete
