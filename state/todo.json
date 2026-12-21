@@ -12,7 +12,7 @@
     "kind": "dependency",
     "severity": "minor",
     "safe_to_autofix": true,
-    "status": "pending",
+    "status": "merged",
     "note": "lodash 4.17.20 outdated; bump patch level only"
   },
   {

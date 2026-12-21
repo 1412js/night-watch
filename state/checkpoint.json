@@ -1,14 +1,17 @@
 {
-  "run_id": "smoke-2026-12-19",
+  "run_id": "trial-2026-12-21",
   "cycle": 1,
-  "last_step": "NW-001 fixed and test passed",
-  "todo_cursor": "NW-001",
+  "last_step": "cycle 1 NW-002 fixed, local gate green",
+  "todo_cursor": "NW-002",
   "merged": [
-    "NW-001"
+    "NW-001",
+    "NW-002"
   ],
   "needs_human": [
     "NW-005"
   ],
+  "model_calls": 1,
   "spent_usd": 0,
-  "updated_at": "2026-12-19T10:10:14Z"
+  "interruptions": [],
+  "updated_at": "2026-12-21T05:19:53.885Z"
 }
