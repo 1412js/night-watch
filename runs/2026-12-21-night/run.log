@@ -18,3 +18,9 @@
 [2026-12-21T16:30:14.010Z] cycle 4 watcher: open=[] merged=[NW-001,NW-002,NW-003,NW-004] needs_human=[NW-005] sonarqube_gate=pending-import (human step; local gate = tests)
 [2026-12-21T16:30:14.010Z] cycle 4 fixer: nothing to fix this cycle
 [2026-12-21T16:30:14.011Z] cycle 4/12 complete
+[2026-12-21T16:30:19.345Z] git: committed+pushed "night-watch: cycle 4 checkpoint (run 2026-12-21-night)"
+[2026-12-21T21:20:35.433Z] runner RESUMED run_id=2026-12-21-night at cycle 4 merged=[NW-001,NW-002,NW-003,NW-004] (merged items skipped, no redo)
+[2026-12-21T21:20:35.434Z] cycle 5/12 started
+[2026-12-21T21:20:36.518Z] cycle 5 watcher: open=[] merged=[NW-001,NW-002,NW-003,NW-004] needs_human=[NW-005] sonarqube_gate=pending-import (human step; local gate = tests)
+[2026-12-21T21:20:36.520Z] cycle 5 fixer: nothing to fix this cycle
+[2026-12-21T21:20:36.521Z] cycle 5/12 complete

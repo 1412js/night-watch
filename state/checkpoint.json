@@ -1,7 +1,7 @@
 {
   "run_id": "2026-12-21-night",
-  "cycle": 4,
-  "last_step": "cycle 4 complete",
+  "cycle": 5,
+  "last_step": "cycle 5 complete",
   "todo_cursor": "NW-004",
   "merged": [
     "NW-001",
@@ -14,6 +14,11 @@
   ],
   "model_calls": 0,
   "spent_usd": 0,
-  "interruptions": [],
-  "updated_at": "2026-12-21T16:30:14.011Z"
+  "interruptions": [
+    {
+      "at": "2026-12-21T21:20:35.407Z",
+      "note": "runner restarted at cycle 4; resuming from checkpoint, merged items will be skipped"
+    }
+  ],
+  "updated_at": "2026-12-21T21:20:36.520Z"
 }
