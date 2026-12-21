@@ -12,7 +12,7 @@ function summariseGate(gate) {
   return formatStatus(gate);
 }
 
-// NOTE: README documents this as getIssueCount(issues) — see seeded issue 3.
+// NOTE: README documents this as getIssueCount(issues, includeResolved) — see seeded issue 3.
 function getIssueCount(issues, includeResolved) {
   // seeded issue 4: no null/undefined check before reading .length
   return issues.length;

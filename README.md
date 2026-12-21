@@ -15,6 +15,10 @@ the last checkpoint instead of redoing finished work.
 3. Configure project trust/permissions for unattended running, connect Tirion to a model (ChatGPT subscription sign-in), then run one small trial cycle and record its cost before setting the shared USD budget cap.
 4. Start the crew for the 6-hour run; logs and the morning report land in `runs/`.
 
+## Patrol helper
+
+`src/patrol.js` exports `getIssueCount(issues, includeResolved)`.
+
 ## Other tools used
 
 - SonarQube Cloud (quality gate, free for public repos)

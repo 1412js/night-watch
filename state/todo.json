@@ -20,7 +20,7 @@
     "kind": "doc-drift",
     "severity": "minor",
     "safe_to_autofix": true,
-    "status": "pending",
+    "status": "merged",
     "note": "getIssueCount signature drift between docs and src/patrol.js"
   },
   {
