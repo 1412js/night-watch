@@ -20,3 +20,5 @@
 [2026-12-21T05:23:54.888Z] cycle 3 fixer: NW-004 FAILED local gate (tests exit=0, stillIssue=true) -> rolled back, marked needs-human
 [2026-12-21T05:23:59.867Z] git: committed+pushed "night-watch: NW-004 rolled back to needs-human (cycle 3, run trial-2026-12-21)"
 [2026-12-21T05:23:59.870Z] cycle 3/3 complete
+[2026-12-21T05:24:07.082Z] git: committed+pushed "night-watch: cycle 3 checkpoint (run trial-2026-12-21)"
+[2026-12-21T05:24:07.104Z] reporter: morning report written to runs/trial-2026-12-21/morning-report.md
