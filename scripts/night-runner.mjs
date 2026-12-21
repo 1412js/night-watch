@@ -96,7 +96,14 @@ function watcherChecks() {
   return {
     "NW-002": (pkg.dependencies && pkg.dependencies.lodash) === "4.17.20", // true = still an issue (4.17.20 is the outdated one)
     "NW-003": /getIssueCount\(issues\)(?![\w,])/.test(docs),
-    "NW-004": !/if\s*\(\s*!issues\s*\)|issues\s*\?\?|Array\.isArray\(issues\)/.test(src),
+    // NW-004 is checked behaviourally, not textually: any correct null guard
+    // passes, whatever its shape. (First trial run proved a regex gate can
+    // reject a working fix.) Issue present iff getIssueCount(null) throws or
+    // returns non-zero.
+    "NW-004": (() => {
+      const probe = spawnSync("node", ["-e", "const {getIssueCount}=require('./src/patrol'); const r=getIssueCount(null); if(r!==0) process.exit(1);"], { cwd: REPO, encoding: "utf8" });
+      return probe.status !== 0;
+    })(),
   };
 }
 function watcher(cycle) {

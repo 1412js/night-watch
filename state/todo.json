@@ -28,7 +28,7 @@
     "kind": "bug",
     "severity": "major",
     "safe_to_autofix": true,
-    "status": "needs-human",
+    "status": "pending",
     "note": "Missing null check in getIssueCount; fix and add a test"
   },
   {
