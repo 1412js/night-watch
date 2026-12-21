@@ -18,3 +18,5 @@
 [2026-12-21T05:23:10.842Z] cycle 3 fixer: handing NW-004 to Tirion via omega subagent run (model call #3)
 [2026-12-21T05:23:53.873Z] cycle 3 fixer: omega/tirion exit=0 tail:  | Subagent session: subagent_session_235d13f3-558d-4b1e-876d-5a66b18f2bd3 (omega subagent replay subagent_session_235d13f3-558d-4b1e-876d-5a66b18f2bd3) | Session store: .omega/subagent-sessions.json
 [2026-12-21T05:23:54.888Z] cycle 3 fixer: NW-004 FAILED local gate (tests exit=0, stillIssue=true) -> rolled back, marked needs-human
+[2026-12-21T05:23:59.867Z] git: committed+pushed "night-watch: NW-004 rolled back to needs-human (cycle 3, run trial-2026-12-21)"
+[2026-12-21T05:23:59.870Z] cycle 3/3 complete
