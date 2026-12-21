@@ -25,4 +25,4 @@ the last checkpoint instead of redoing finished work.
 - Node.js / npm
 - Git / GitHub
 
-> Status (2026-12-19): local scaffold only. Tirion/Omega not yet installed, no public repo created, not registered, not submitted.
+> Status (2026-12-21): Tirion 0.5.0 + Omega 1.5.0 installed and verified; durable runner in `scripts/night-runner.mjs`; trial runs (incl. a kill -9 resume test) completed — see `runs/`. First formal 6-hour run: 2026-12-21 23:00 CST. SonarQube Cloud import pending (human step); until then the local gate is the test suite + per-item postcondition probes, and the run log says so.

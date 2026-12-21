@@ -8,3 +8,5 @@
 [2026-12-21T05:25:44.482Z] cycle 1/1 complete
 [2026-12-21T05:25:49.574Z] git: committed+pushed "night-watch: cycle 1 checkpoint (run trial2-2026-12-21)"
 [2026-12-21T05:25:49.581Z] reporter: morning report written to runs/trial2-2026-12-21/morning-report.md
+[2026-12-21T05:25:53.467Z] git: committed+pushed "night-watch: morning report for trial2-2026-12-21"
+[2026-12-21T05:25:53.467Z] runner finished run_id=trial2-2026-12-21 merged=[NW-001,NW-002,NW-003,NW-004] needs_human=[NW-005] model_calls=1
