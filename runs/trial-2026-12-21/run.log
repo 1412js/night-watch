@@ -10,3 +10,5 @@
 [2026-12-21T05:20:06.471Z] cycle 2 fixer: handing NW-003 to Tirion via omega subagent run (model call #2)
 [2026-12-21T05:20:58.774Z] cycle 2 fixer: omega/tirion exit=0 tail:  | Subagent session: subagent_session_36aceca2-b2ef-4597-ab6d-d914be13e7ee (omega subagent replay subagent_session_36aceca2-b2ef-4597-ab6d-d914be13e7ee) | Session store: .omega/subagent-sessions.json
 [2026-12-21T05:20:59.444Z] cycle 2 fixer: NW-003 verified (tests pass, postcondition clean) -> merged
+[2026-12-21T05:21:04.564Z] git: committed+pushed "night-watch: fix NW-003 (cycle 2, run trial-2026-12-21)"
+[2026-12-21T05:21:04.564Z] cycle 2/3 complete
