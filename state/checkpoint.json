@@ -1,7 +1,7 @@
 {
   "run_id": "2026-12-21-night",
-  "cycle": 2,
-  "last_step": "cycle 2 complete",
+  "cycle": 3,
+  "last_step": "cycle 3 complete",
   "todo_cursor": "NW-004",
   "merged": [
     "NW-001",
@@ -15,5 +15,5 @@
   "model_calls": 0,
   "spent_usd": 0,
   "interruptions": [],
-  "updated_at": "2026-12-21T15:30:05.116Z"
+  "updated_at": "2026-12-21T16:00:10.335Z"
 }
