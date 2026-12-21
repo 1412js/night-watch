@@ -1,0 +1,6 @@
+[2026-12-21T05:24:39.494Z] runner started run_id=trial2-2026-12-21 cycles=1 cycle_seconds=30 model_call_cap=3 pre-merged=[NW-001,NW-002,NW-003] needs_human=[NW-005]
+[2026-12-21T05:24:39.542Z] cycle 1/1 started
+[2026-12-21T05:24:40.190Z] cycle 1 watcher: open=[NW-004] merged=[NW-001,NW-002,NW-003] needs_human=[NW-005] sonarqube_gate=pending-import (human step; local gate = tests)
+[2026-12-21T05:24:40.191Z] cycle 1 fixer: handing NW-004 to Tirion via omega subagent run (model call #1)
+[2026-12-21T05:25:37.382Z] cycle 1 fixer: omega/tirion exit=0 tail:  | Subagent session: subagent_session_c74c923d-ff26-4dae-9994-54872d8ce0bf (omega subagent replay subagent_session_c74c923d-ff26-4dae-9994-54872d8ce0bf) | Session store: .omega/subagent-sessions.json
+[2026-12-21T05:25:38.942Z] cycle 1 fixer: NW-004 verified (tests pass, postcondition clean) -> merged

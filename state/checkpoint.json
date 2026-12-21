@@ -1,24 +1,19 @@
 {
-  "run_id": "trial-2026-12-21",
-  "cycle": 3,
-  "last_step": "morning report written",
-  "todo_cursor": "NW-003",
+  "run_id": "trial2-2026-12-21",
+  "cycle": 1,
+  "last_step": "cycle 1 NW-004 fixed, local gate green",
+  "todo_cursor": "NW-004",
   "merged": [
     "NW-001",
     "NW-002",
-    "NW-003"
-  ],
-  "needs_human": [
-    "NW-005",
+    "NW-003",
     "NW-004"
   ],
-  "model_calls": 3,
-  "spent_usd": 0,
-  "interruptions": [
-    {
-      "at": "2026-12-21T05:20:06.467Z",
-      "note": "runner restarted at cycle 1; resuming from checkpoint, merged items will be skipped"
-    }
+  "needs_human": [
+    "NW-005"
   ],
-  "updated_at": "2026-12-21T05:24:07.100Z"
+  "model_calls": 1,
+  "spent_usd": 0,
+  "interruptions": [],
+  "updated_at": "2026-12-21T05:25:38.941Z"
 }
