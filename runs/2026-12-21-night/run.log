@@ -55,3 +55,8 @@
 [2026-12-22T02:05:40.953Z] cycle 11 watcher: open=[] merged=[NW-001,NW-002,NW-003,NW-004] needs_human=[NW-005] sonarqube_gate=pending-import (human step; local gate = tests)
 [2026-12-22T02:05:40.953Z] cycle 11 fixer: nothing to fix this cycle
 [2026-12-22T02:05:40.954Z] cycle 11/12 complete
+[2026-12-22T02:05:45.623Z] git: committed+pushed "night-watch: cycle 11 checkpoint (run 2026-12-21-night)"
+[2026-12-22T02:35:45.662Z] cycle 12/12 started
+[2026-12-22T02:35:45.901Z] cycle 12 watcher: open=[] merged=[NW-001,NW-002,NW-003,NW-004] needs_human=[NW-005] sonarqube_gate=pending-import (human step; local gate = tests)
+[2026-12-22T02:35:45.901Z] cycle 12 fixer: nothing to fix this cycle
+[2026-12-22T02:35:45.901Z] cycle 12/12 complete
