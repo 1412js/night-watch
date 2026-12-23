@@ -10,7 +10,7 @@ Night Watch ran 12 cycle(s); merged=[NW-001,NW-002,NW-003,NW-004] needs_human=[N
 - NW-004 (bug): Missing null check in getIssueCount; fix and add a test
 
 ## Needs a human
-- NW-005 (product-decision): productDecisionName naming/behaviour needs a product decision; do not autofix
+- NW-005 (product-decision): productDecisionName naming/behaviour needs a product decision; do not autofix. The placeholder return value "thingy" is intentionally left unchanged: NW-005 is this run's deliberate needs-human demo point, kept as-is for a human product decision rather than being auto-fixed by the agents.
 
 ## Interruptions
 - 2026-12-21T21:20:35.407Z: runner restarted at cycle 4; resuming from checkpoint, merged items will be skipped
