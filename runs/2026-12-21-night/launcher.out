@@ -62,3 +62,5 @@
 [2026-12-22T02:35:45.901Z] cycle 12/12 complete
 [2026-12-22T02:35:49.515Z] git: committed+pushed "night-watch: cycle 12 checkpoint (run 2026-12-21-night)"
 [2026-12-22T02:35:49.516Z] reporter: morning report written to runs/2026-12-21-night/morning-report.md
+[2026-12-22T02:35:53.197Z] git: committed+pushed "night-watch: morning report for 2026-12-21-night"
+[2026-12-22T02:35:53.197Z] runner finished run_id=2026-12-21-night merged=[NW-001,NW-002,NW-003,NW-004] needs_human=[NW-005] model_calls=0
