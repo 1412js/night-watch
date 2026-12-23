@@ -12,8 +12,11 @@
 //   updates state/checkpoint.json. Restarting with the same RUN_ID resumes
 //   from the checkpoint: items in checkpoint.merged[] are never redone.
 // - Local quality gate = `node tests/patrol.test.js` plus per-item
-//   postcondition checks. SonarQube Cloud gate joins once the repo is
-//   imported there (a human step); until then the log says so honestly.
+//   postcondition checks. SonarQube Cloud gate: the repo was imported to
+//   SonarCloud on 2026-12-23 (org 1412js, project 1412js_night-watch), and
+//   the runner now reads the real gate status each cycle from the public
+//   read-only API (no token) and logs it verbatim; if the API is
+//   unreachable or the gate is not computed yet, the log says so honestly.
 //
 // Env: RUN_ID (required), CYCLES (default 12), CYCLE_SECONDS (default 1800),
 //      MODEL_CALL_CAP (default 10), REPO_DIR (default: parent of scripts/)
@@ -86,6 +89,27 @@ function commitPush(msg) {
   log(pushed !== null ? `git: committed+pushed "${msg}"` : `git: committed "${msg}" (push failed, will retry next step)`);
 }
 
+// ---- SonarCloud quality gate (public read-only API, no token) --------------
+const SONAR_PROJECT_KEY = "1412js_night-watch";
+const SONAR_GATE_URL = `https://sonarcloud.io/api/qualitygates/project_status?projectKey=${SONAR_PROJECT_KEY}`;
+// Returns a short honest string for the log, e.g. "OK", "ERROR",
+// "not-computed (API status NONE)", or "unreachable (<reason>)".
+async function sonarGateStatus() {
+  try {
+    const res = await fetch(SONAR_GATE_URL, { signal: AbortSignal.timeout(15000) });
+    if (!res.ok) return `unreachable (HTTP ${res.status})`;
+    const data = await res.json();
+    const st = data && data.projectStatus && data.projectStatus.status;
+    if (st === "OK") return "OK";
+    if (st === "ERROR") return "ERROR";
+    if (st === "WARN") return "WARN";
+    if (st === "NONE") return "not-computed (API status NONE)";
+    return `unknown (API status ${st})`;
+  } catch (e) {
+    return `unreachable (${(e && e.name) || "error"})`;
+  }
+}
+
 // ---- Watcher: deterministic checks, no model calls -------------------------
 function watcherChecks() {
   const pkg = readJSON(path.join(REPO, "package.json"), {});
@@ -106,7 +130,7 @@ function watcherChecks() {
     })(),
   };
 }
-function watcher(cycle) {
+function watcher(cycle, gateStr) {
   const issues = watcherChecks();
   for (const item of todo) {
     if (item.status === "pending" && issues[item.id] === false && !cp.merged.includes(item.id)) {
@@ -116,7 +140,7 @@ function watcher(cycle) {
   }
   saveTodo(); saveCp(`cycle ${cycle} watcher done`);
   const open = todo.filter(t => t.status === "pending").map(t => t.id);
-  log(`cycle ${cycle} watcher: open=[${open}] merged=[${cp.merged}] needs_human=[${cp.needs_human}] sonarqube_gate=pending-import (human step; local gate = tests)`);
+  log(`cycle ${cycle} watcher: open=[${open}] merged=[${cp.merged}] needs_human=[${cp.needs_human}] sonarqube_gate=${gateStr} (SonarCloud ${SONAR_PROJECT_KEY}, public API; local gate = tests)`);
   return open;
 }
 
@@ -163,12 +187,13 @@ function fixer(cycle) {
 }
 
 // ---- Reporter ---------------------------------------------------------------
-function reporter() {
+async function reporter() {
   const tpl = fs.readFileSync(path.join(REPO, "docs", "morning-report-template.md"), "utf8");
+  const gateStr = await sonarGateStatus();
   const mergedItems = todo.filter(t => t.status === "merged").map(t => `- ${t.id} (${t.kind}): ${t.note}`).join("\n") || "- none";
   const humanItems = todo.filter(t => t.status === "needs-human").map(t => `- ${t.id} (${t.kind}): ${t.note}`).join("\n") || "- none";
   const interruptions = (cp.interruptions || []).map(i => `- ${i.at}: ${i.note}`).join("\n") || "- none recorded";
-  const report = `# Morning Report — ${RUN_ID}\n\n## TL;DR\nNight Watch ran ${cp.cycle} cycle(s); merged=[${cp.merged}] needs_human=[${cp.needs_human}]; local gate (tests) green at close; SonarQube Cloud gate pending human import of this repo.\n\n## Fixed & merged\n${mergedItems}\n\n## Needs a human\n${humanItems}\n\n## Interruptions\n${interruptions}\n\n## Cost\nModel calls this run: ${cp.model_calls} (cap ${MODEL_CALL_CAP}); all calls run on the ChatGPT Plus subscription via Tirion/Omega, cash $0; equivalent usage is recorded per call in run.log where Tirion reports it.\n\n## Tonight's lesson\nCheckpoint-first works: every merged item survived restarts because the checkpoint, not memory, decides what is done.\n\n<!-- filled from template: docs/morning-report-template.md -->\n`;
+  const report = `# Morning Report — ${RUN_ID}\n\n## TL;DR\nNight Watch ran ${cp.cycle} cycle(s); merged=[${cp.merged}] needs_human=[${cp.needs_human}]; local gate (tests) green at close; SonarQube Cloud gate (project ${SONAR_PROJECT_KEY}, read live from the public API at report time): ${gateStr}.\n\n## Fixed & merged\n${mergedItems}\n\n## Needs a human\n${humanItems}\n\n## Interruptions\n${interruptions}\n\n## Cost\nModel calls this run: ${cp.model_calls} (cap ${MODEL_CALL_CAP}); all calls run on the ChatGPT Plus subscription via Tirion/Omega, cash $0; equivalent usage is recorded per call in run.log where Tirion reports it.\n\n## Tonight's lesson\nCheckpoint-first works: every merged item survived restarts because the checkpoint, not memory, decides what is done.\n\n<!-- filled from template: docs/morning-report-template.md -->\n`;
   fs.writeFileSync(path.join(RUN_DIR, "morning-report.md"), report);
   saveCp("morning report written");
   log(`reporter: morning report written to runs/${RUN_ID}/morning-report.md`);
@@ -180,12 +205,12 @@ const sleep = s => new Promise(r => setTimeout(r, s * 1000));
 for (let c = cp.cycle + 1; c <= CYCLES; c++) {
   cp.cycle = c; saveCp(`cycle ${c} started`);
   log(`cycle ${c}/${CYCLES} started`);
-  watcher(c);
+  watcher(c, await sonarGateStatus());
   fixer(c);
   saveCp(`cycle ${c} complete`);
   log(`cycle ${c}/${CYCLES} complete`);
   commitPush(`night-watch: cycle ${c} checkpoint (run ${RUN_ID})`);
   if (c < CYCLES) await sleep(CYCLE_SECONDS);
 }
-reporter();
+await reporter();
 log(`runner finished run_id=${RUN_ID} merged=[${cp.merged}] needs_human=[${cp.needs_human}] model_calls=${cp.model_calls}`);

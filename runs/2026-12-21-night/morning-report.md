@@ -23,3 +23,6 @@ Model calls this run: 0 (cap 10); all calls run on the ChatGPT Plus subscription
 Checkpoint-first works: every merged item survived restarts because the checkpoint, not memory, decides what is done.
 
 <!-- filled from template: docs/morning-report-template.md -->
+
+## Addendum — 2026-12-23 (post-run, SonarCloud)
+The repo was imported to SonarCloud on 2026-12-23 (organization `1412js`, project `1412js_night-watch`, bound to the default "Sonar way" quality gate) and the first automatic analysis completed. The runner now reads the real gate status from the public SonarCloud API on every cycle. As of this addendum the API reports the quality gate as **not computed** (status `NONE`, no conditions evaluated) — it is not claimed green. Current measures: 189 lines of code, 0 bugs, 5 vulnerabilities, 5 code smells, Security rating C, Reliability rating A, Maintainability rating A, 0.0% duplication, 10 open issues in total.
